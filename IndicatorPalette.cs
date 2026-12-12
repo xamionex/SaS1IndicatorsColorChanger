@@ -2,6 +2,9 @@ using Microsoft.Xna.Framework;
 
 namespace SaS1IndicatorsColorChanger
 {
+    /// <summary>
+    ///     Legacy palette. Kept so old enum config values are migrated to RGBA strings.
+    /// </summary>
     internal static class IndicatorPalette
     {
         private static readonly Vector3[] Colors =

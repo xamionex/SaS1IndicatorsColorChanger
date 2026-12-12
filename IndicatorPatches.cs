@@ -51,15 +51,12 @@ namespace SaS1IndicatorsColorChanger
         internal static Color CoopIndicator()
         {
             var local = _currentDrawPlayer;
-            if (local == null || SaS1IndicatorsColorChanger.CoopPlayerColor == null)
+            if (local == null)
                 return new Color(1f, 1f, 1f, 0.5f);
 
-            var color = local.ID == GameStateManager.mainPlayerIdx
-                ? SaS1IndicatorsColorChanger.CoopPlayerColor.Value
-                : SaS1IndicatorsColorChanger.MainPlayerColor.Value;
-
-            var rgb = IndicatorPalette.Get(color);
-            return new Color(rgb.X, rgb.Y, rgb.Z, 0.5f);
+            return local.ID == GameStateManager.mainPlayerIdx
+                ? SaS1IndicatorsColorChanger.MainPlayerMarkerColor
+                : SaS1IndicatorsColorChanger.CoopPlayerMarkerColor;
         }
 
         [HarmonyPatch(typeof(PlayerDraw), "Draw")]
@@ -115,10 +112,6 @@ namespace SaS1IndicatorsColorChanger
             var p = OverlayPlayer(__instance);
             if (p == null || c == null)
                 return true;
-
-            if (SaS1IndicatorsColorChanger.HideInMenus != null &&
-                SaS1IndicatorsColorChanger.HideInMenus.Value && p.playerInv is { active: true })
-                return false;
 
             try
             {
@@ -222,9 +215,9 @@ namespace SaS1IndicatorsColorChanger
         internal static Vector3 GetOwnerColor(int playerId)
         {
             var color = playerId == GameStateManager.mainPlayerIdx
-                ? SaS1IndicatorsColorChanger.MainPlayerColor.Value
-                : SaS1IndicatorsColorChanger.CoopPlayerColor.Value;
-            return IndicatorPalette.Get(color);
+                ? SaS1IndicatorsColorChanger.MainPlayerMarkerColor
+                : SaS1IndicatorsColorChanger.CoopPlayerMarkerColor;
+            return color.ToVector3();
         }
 
         private static Player FindSaltOwner(Character c)

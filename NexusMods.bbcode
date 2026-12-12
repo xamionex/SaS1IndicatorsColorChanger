@@ -1,0 +1,17 @@
+[size=4][b]Recolors the existing co-op player marker and carried salt owner marker. No new markers are added and marker positions are unchanged.[/b][/size]
+
+[size=4][b]Features[/b][/size]
+[list]
+[*]Main Player Color applies to the main player marker, dropped salt bits and the salt glow on the enemy holding that salt.[/*]
+[*]Coop Player Color applies the same to the co-op player.[/*]
+[*]RGBA colors with any value. Defaults are orange 255,128,102,1 for the main player and blue 102,128,255,1 for the co-op player.[/*]
+[*]Old preset color names migrate to RGBA on first load.[/*]
+[*]The marker uses the configured alpha. Salt bits, the salt ring and enemy tint keep the vanilla draw alpha.[/*]
+[*]The offscreen preview uses the same color. Edge arrow size and shape are unchanged.[/*]
+[*]The marker is recolored with the vanilla timing, clamp and fade.[/*]
+[*]Settings in Mod Options under the Indicators tab, or in BepInEx/config/amione.SaS1IndicatorsColorChanger.cfg.[/*]
+[/list]
+
+[size=4][b]Installation instructions[/b][/size]
+[b][url=https://github.com/xamionex/SaltedBepInEx]Requires SaltedBepInEx: https://github.com/xamionex/SaltedBepInEx[/url][/b]
+Extract the zip into the game folder, or place the mod folder in BepInEx/plugins/SaS1IndicatorsColorChanger/ after SaltedBepInEx is installed.

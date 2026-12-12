@@ -12,24 +12,31 @@ This mod is part of the Salt and Sacrifice mod port for Salt and Sanctuary. It r
 
 ## Settings
 
-- Main Player Color: color of the main player marker, dropped salt bits and the salt glow on the
-  enemy holding that salt.
+- Main Player Color: RGBA color of the main player marker, dropped salt bits and the salt glow on
+  the enemy holding that salt.
 - Coop Player Color: the same for the co-op player.
-- Hide In Menus: hide the salt marker while the inventory or pause menu is open.
 
-Available colors: Grey, White, Gold, Yellow, Red, Cyan, Green, Magenta and Blue. Both players
-default to White.
+Colors use `R,G,B,A` with R, G and B in 0-255 and A in 0-1. Both players accept any RGBA value.
+The defaults are orange `255,128,102,1` for the main player and blue `102,128,255,1` for the
+co-op player. Existing Grey, White, Gold, Yellow, Red, Cyan, Green, Magenta and Blue values are
+migrated to the matching RGBA color with alpha 0.5 on first load.
+
+The indicators are gameplay-only. The base game does not draw the co-op marker in menus and draws
+the salt marker behind the inventory panel, so there is no menu visibility setting.
 
 ## Install
 
 1. Install SaltedBepInEx and check that the game starts through `run_bepinex.sh`.
-2. Copy `amione.SaS1IndicatorsColorChanger.dll` into `BepInEx/plugins`.
+2. Copy `amione.SaS1IndicatorsColorChanger.dll` into `BepInEx/plugins/SaS1IndicatorsColorChanger/`.
 3. Start the game and edit the Indicators rows in Mods, or edit
    `BepInEx/config/amione.SaS1IndicatorsColorChanger.cfg`.
 
 ## Notes
 
-- The marker color is from the local player's point of view.
+- The marker above each player uses that player's color. Main Player Color applies to the main
+  player and Coop Player Color applies to the sellsword.
+- The marker uses the configured alpha. The salt bits, salt ring and enemy tint use the configured
+  RGB and keep the vanilla draw alpha.
 - Edge arrow size and shape are not changed. The offscreen preview uses the same color.
 - The salt marker is recolored with the vanilla timing, clamp and fade.
 
