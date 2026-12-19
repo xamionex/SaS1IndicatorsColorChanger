@@ -40,6 +40,16 @@ the salt marker behind the inventory panel, so there is no menu visibility setti
 - Edge arrow size and shape are not changed. The offscreen preview uses the same color.
 - The salt marker is recolored with the vanilla timing, clamp and fade.
 
+## For other mods
+
+Reference the DLL, add `[BepInDependency("amione.SaS1IndicatorsColorChanger")]` and read the colors:
+
+    var main = SaS1IndicatorsColorChanger.SaS1IndicatorsColorChanger.MainPlayerMarkerColor;
+    var coop = SaS1IndicatorsColorChanger.SaS1IndicatorsColorChanger.CoopPlayerMarkerColor;
+    SaS1IndicatorsColorChanger.SaS1IndicatorsColorChanger.ColorsChanged += OnColorsChanged;
+
+`ColorsChanged` can run on a background thread when the config file was edited.
+
 ## Build
 
 The `lib/` folder must contain the game and BepInEx assemblies and is ignored by git.

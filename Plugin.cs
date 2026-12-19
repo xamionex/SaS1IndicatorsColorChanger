@@ -20,8 +20,16 @@ namespace SaS1IndicatorsColorChanger
         internal static ConfigEntry<string> MainPlayerColor;
         internal static ConfigEntry<string> CoopPlayerColor;
 
-        internal static Color MainPlayerMarkerColor = new(255, 128, 102, 255);
-        internal static Color CoopPlayerMarkerColor = new(102, 128, 255, 255);
+        /// <summary>Marker color of the main player, also readable from other mods.</summary>
+        public static Color MainPlayerMarkerColor { get; private set; } = new(255, 128, 102, 255);
+
+        /// <summary>Marker color of the co-op player, also readable from other mods.</summary>
+        public static Color CoopPlayerMarkerColor { get; private set; } = new(102, 128, 255, 255);
+
+        /// <summary>
+        ///     Raised after a marker color changed. It can run on a background thread when the config file was edited.
+        /// </summary>
+        public static event Action ColorsChanged;
 
         private static readonly Color DefaultMainPlayerColor = new(255, 128, 102, 255);
         private static readonly Color DefaultCoopPlayerColor = new(102, 128, 255, 255);
@@ -72,8 +80,12 @@ namespace SaS1IndicatorsColorChanger
 
         private static void UpdateColorsFromConfig()
         {
+            var oldMain = MainPlayerMarkerColor;
+            var oldCoop = CoopPlayerMarkerColor;
             MainPlayerMarkerColor = ParseColor(MainPlayerColor, MainPlayerMarkerColor, "MainPlayerColor");
             CoopPlayerMarkerColor = ParseColor(CoopPlayerColor, CoopPlayerMarkerColor, "CoopPlayerColor");
+            if (oldMain != MainPlayerMarkerColor || oldCoop != CoopPlayerMarkerColor)
+                ColorsChanged?.Invoke();
         }
 
         private static Color ParseColor(ConfigEntry<string> entry, Color previous, string label)

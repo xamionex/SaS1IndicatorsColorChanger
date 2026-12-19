@@ -5,7 +5,7 @@
         <AssemblyName>amione.SaS1IndicatorsColorChanger</AssemblyName>
         <Product>SaS1IndicatorsColorChanger</Product>
         <ProductDescription>Makes the co-op player marker and salt owner marker colors configurable in Salt and Sanctuary</ProductDescription>
-        <Version>1.1.0</Version>
+        <Version>1.2.0</Version>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <LangVersion>latest</LangVersion>
         <RestoreAdditionalProjectSources>
